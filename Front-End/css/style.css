@@ -1,0 +1,252 @@
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #f5f8fa;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+header {
+    background: #244f80;
+    color: #fff;
+    padding: 2rem 1rem 1rem 1rem;
+    text-align: center;
+}
+
+.subtitle {
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: #b3d1ff;
+}
+
+.intro {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: #e0eefa;
+}
+
+main {
+    max-width: 900px;
+    margin: 5rem auto;
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 2px 16px #0001;
+}
+
+form#schedulerForm {
+    margin-bottom: 2rem;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+#process-table {
+    margin: 1rem 0;
+}
+
+.process-header, .process-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0.25rem 0;
+}
+
+.process-header {
+    font-weight: bold;
+    color: #244f80;
+    border-bottom: 1px solid #dbe6f6;
+    margin-bottom: 0.25rem;
+}
+
+.process-row span {
+    min-width: 60px;
+    display: inline-block;
+}
+
+.process-row button {
+    background: #ff6464;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0.15rem 0.7rem;
+    font-size: 1rem;
+    transition: background 0.15s;
+}
+.process-row button:hover {
+    background: #d32f2f;
+}
+
+input, select, button.simulate-btn, #add-process {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #b6c6dd;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus {
+    border-color: #244f80;
+}
+.simulate-btn {
+    background: #244f80;
+    color: #fff;
+    border: none;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.18s;
+}
+.simulate-btn:hover {
+    background: #376fb1;
+}
+
+
+#gantt {
+    width: 100%;
+    text-align: left;
+    overflow-x: auto;
+}
+
+.gantt-container {
+    position: relative;
+    padding-bottom: 1rem;
+    min-width: fit-content;
+}
+
+.gantt-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem; 
+    margin-bottom: 1rem; 
+}
+
+.gantt-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 5px;
+    height: 2.5rem;
+    font-size: 1.1rem;
+    min-width: 4rem;
+    box-sizing: border-box; 
+}
+
+.gantt-bar { 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 5px;
+    height: 2.5rem;
+    font-size: 1.1rem;
+    box-sizing: border-box; 
+    position: relative;
+}
+
+
+.gantt-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.gantt-labels span {
+    display: inline-block;
+    position: absolute;
+    top: calc(2.2rem + 2px);
+    font-size: 0.95rem;
+    color: #222;
+    transform: translateX(-50%);
+    border-left: 1px solid #aaa;
+    height: 100%;
+    padding-top: 0.5rem;
+    line-height: 1;
+}
+
+#gantt h3 {
+    margin-bottom: 0.2rem;
+}
+
+#metrics {
+    margin-top: 1.5rem;
+}
+.metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+}
+.metrics-table th, .metrics-table td {
+    border: 1px solid #b6c6dd;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+}
+.metrics-table th {
+    background: #e8f0fa;
+    color: #244f80;
+}
+.metrics-table td {
+    background: #f9fbfe;
+}
+.metrics-summary {
+    margin-top: 1rem;
+    font-weight: 500;
+    color: #244f80;
+}
+
+#analysis {
+    margin-top: 2rem;
+    background: #ecf5fd;
+    padding: 1rem;
+    border-radius: 8px;
+    color: #1d3557;
+    font-size: 1.05rem;
+}
+
+footer {
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%;
+    text-align: center;
+    color: #aaa;
+    background: #f3f3f3;
+    padding: 1rem 0 0.5rem 0;
+    font-size: 0.9rem;
+    z-index: 100;
+}
+
+@media (max-width: 900px) {
+    main {
+        padding: 1rem;
+    }
+
+    .form-row {
+        gap: 0.5rem;
+    }
+    
+    .process-header, .process-row {
+        gap: 0.5rem;
+    }
+}
+
+.gantt-labels span:first-child {
+    border-left: none; 
+    left: 0;
+    transform: none;
+}

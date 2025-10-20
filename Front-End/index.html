@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Escalonamento Linux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Simulador de Escalonamento<br><span class="subtitle">(CFS vs Round Robin)</span></h1>
+    <p class="intro">
+      Visualize e compare algoritmos de escalonamento de processos!<br>
+      Adicione seus processos, escolha o algoritmo e veja o resultado em tempo real.
+    </p>
+  </header>
+
+  <main>
+    <section id="simulador">
+      <form id="schedulerForm" autocomplete="off">
+        <div class="form-row">
+            <label for="type">Algoritmo:</label>
+
+            <select id="type" name="type">
+                <option value="CFS">CFS</option>
+                <option value="RR">Round Robin</option>
+            </select>
+
+            <input id="quantum" name="quantum" type="number" min="1" placeholder="Quantum (para RR)" style="display:none;">
+        </div>
+
+        <h3>Processos</h3>
+
+        <div id="process-table">
+          <div class="process-header">
+                <span>Nome</span>
+                <span>Chegada</span>
+                <span>Burst</span>
+                <span></span>
+          </div>
+
+          <div id="process-list"></div>
+        </div>
+
+        <div class="form-row">
+          <input id="proc-name" type="text" maxlength="5" placeholder="P1">
+          <input id="proc-arrival" type="number" min="0" placeholder="Chegada">
+          <input id="proc-burst" type="number" min="1" placeholder="Burst">
+          <button type="button" id="add-process">Adicionar</button>
+        </div>
+
+        <button class="simulate-btn" type="submit">Simular</button>
+      </form>
+    </section>
+
+    <section id="results" style="display:none;">
+      <h2>Resultados</h2>
+      <div id="gantt"></div>
+      <div id="metrics"></div>
+      <div id="analysis"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Projeto de Sistemas Operacionais &copy; 2025</small>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/style.js"></script>
+</body>
+</html>
